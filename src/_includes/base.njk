@@ -24,6 +24,20 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+{% if site.ga4Id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4Id }}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','{{ site.ga4Id }}');
+</script>
+{% endif %}
+{% if site.metaPixelId %}
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','{{ site.metaPixelId }}');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ site.metaPixelId }}&ev=PageView&noscript=1"></noscript>
+{% endif %}
 <style>
 :root{--g:#16A34A;--g-soft:#E8F6EE;--y:#FFC832;--ink:#1D1D1F;--muted:#6E6E73;--line:#E5E5EA;--bg:#FFFFFF;--bg2:#F5F5F7}
 *{box-sizing:border-box}
